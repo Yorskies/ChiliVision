@@ -123,130 +123,72 @@ class _DebugPanelWidgetState extends State<DebugPanelWidget> {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: const Color(0xFFEEEEEE), // Solid light grey
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppColors.divider),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // ── Header ──
-          const Row(
+      child: ValueListenableBuilder<_DebugMetrics>(
+        valueListenable: _metrics,
+        builder: (context, m, _) {
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              Text(
-                '⚙️',
-                style: TextStyle(fontSize: 14),
+              _CompactMetric(
+                icon: Icons.timer_outlined,
+                value: widget.isActive ? '${m.latencyMs}ms' : '--',
               ),
-              SizedBox(width: 6),
-              Text(
-                'System Monitor (Int8)',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                  letterSpacing: 0.3,
-                ),
+              _CompactMetric(
+                icon: Icons.speed_outlined,
+                value: widget.isActive ? '${m.fps}fps' : '--',
+              ),
+              _CompactMetric(
+                icon: Icons.memory_outlined,
+                value: widget.isActive ? '${m.ramMb}MB' : '--',
+              ),
+              _CompactMetric(
+                icon: Icons.battery_std_outlined,
+                value: widget.isActive
+                    ? '${m.batteryPercent}% ${m.tempCelsius}°C'
+                    : '--',
               ),
             ],
-          ),
-          const SizedBox(height: 10),
-
-          // ── Metrics Grid ──
-          ValueListenableBuilder<_DebugMetrics>(
-            valueListenable: _metrics,
-            builder: (context, m, _) {
-              return Wrap(
-                spacing: 12,
-                runSpacing: 8,
-                children: [
-                  _MetricChip(
-                    label: 'Latency',
-                    value: widget.isActive ? '${m.latencyMs} ms' : '-- ms',
-                    icon: Icons.timer_outlined,
-                  ),
-                  _MetricChip(
-                    label: 'FPS',
-                    value: widget.isActive ? '${m.fps}' : '--',
-                    icon: Icons.speed_outlined,
-                  ),
-                  _MetricChip(
-                    label: 'RAM',
-                    value: widget.isActive ? '${m.ramMb} MB' : '-- MB',
-                    icon: Icons.memory_outlined,
-                  ),
-                  _MetricChip(
-                    label: 'Battery',
-                    value: widget.isActive
-                        ? '${m.batteryPercent}% | ${m.tempCelsius}°C'
-                        : '--% | --°C',
-                    icon: Icons.battery_std_outlined,
-                  ),
-                ],
-              );
-            },
-          ),
-        ],
+          );
+        },
       ),
     );
   }
 }
 
-/// A single metric display chip with an icon, label, and monospace value.
-class _MetricChip extends StatelessWidget {
-  final String label;
-  final String value;
+/// A highly compact metric display chip.
+class _CompactMetric extends StatelessWidget {
   final IconData icon;
+  final String value;
 
-  const _MetricChip({
-    required this.label,
-    required this.value,
+  const _CompactMetric({
     required this.icon,
+    required this.value,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: const Color(0xFFFFFFFF), // Solid white
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE0E0E0)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: AppColors.primary),
-          const SizedBox(width: 6),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 1),
-              Text(
-                value,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'monospace',
-                  color: AppColors.textPrimary,
-                  letterSpacing: 0.5,
-                ),
-              ),
-            ],
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 14, color: AppColors.primary),
+        const SizedBox(width: 4),
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            fontFamily: 'monospace',
+            color: AppColors.textPrimary,
+            letterSpacing: 0.2,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

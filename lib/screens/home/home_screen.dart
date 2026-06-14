@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 import 'debug_panel_widget.dart';
+import 'inference_settings_sheet.dart';
 
 /// Home screen that serves as the real-time camera viewfinder
 /// for chili plant disease detection.
@@ -198,6 +199,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       appBar: AppBar(
         title: const Text('ChiliVision'),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.tune_rounded),
+            onPressed: () => showInferenceSettingsSheet(context),
+            tooltip: 'Pengaturan Inferensi',
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: SafeArea(
         child: Padding(

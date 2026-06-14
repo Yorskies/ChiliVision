@@ -71,7 +71,7 @@ class AboutScreen extends StatelessWidget {
           ),
           SizedBox(height: 16),
           Text(
-            'Aplikasi pendeteksi penyakit tanaman cabai secara real-time dan offline. Ditenagai oleh model SSD-MobileNet V3 yang dioptimalkan untuk membantu petani dalam mengidentifikasi penyakit tanaman secara dini dan akurat.',
+            'Aplikasi pendeteksi penyakit tanaman cabai secara real-time dan offline. Ditenagai oleh model SSD-MobileNet V3 yang dioptimalkan untuk membantu petani dalam mengidentifikasi penyakit tanaman secara akurat.',
             style: TextStyle(
               fontSize: 15,
               height: 1.5,
